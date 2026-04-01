@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { initialTasks, initialColumns } from '@/lib/data';
-import type { Task, ColumnId } from '@/lib/types';
+import type { Task, ColumnId, Subtask } from '@/lib/types';
 import { KanbanColumn } from './kanban-column';
 import { getMotivation } from '@/lib/actions';
 import type { ProgressMotivationOutput } from '@/ai/flows/progress-motivation-flow';
@@ -19,11 +19,34 @@ export function KanbanBoard() {
     setIsClient(true);
     try {
       const savedTasks = localStorage.getItem('kudos-board-tasks');
-      if (savedTasks) {
-        setTasks(JSON.parse(savedTasks));
-      } else {
-        setTasks(initialTasks);
-      }
+      const tasksFromStorage: Task[] = savedTasks ? JSON.parse(savedTasks) : initialTasks;
+      
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const uncheckSubtasks = (subtasks: Subtask[]): Subtask[] => {
+        return subtasks.map(subtask => ({
+            ...subtask,
+            completed: false,
+            subtasks: subtask.subtasks ? uncheckSubtasks(subtask.subtasks) : [],
+        }));
+      };
+
+      const processedTasks = tasksFromStorage.map(task => {
+        const completedDate = task.completedAt ? new Date(task.completedAt) : null;
+        if (task.columnId === 'completed' && task.isRecurring && completedDate && completedDate < today) {
+          return {
+            ...task,
+            columnId: 'in-progress',
+            completedAt: undefined,
+            subtasks: task.subtasks ? uncheckSubtasks(task.subtasks) : undefined
+          };
+        }
+        return task;
+      });
+
+      setTasks(processedTasks);
+      
       const savedPoints = localStorage.getItem('kudos-board-points');
       if (!savedPoints) {
         const initialCompletedPoints = initialTasks.filter(t => t.columnId === 'completed').reduce((sum, task) => sum + task.points, 0);
@@ -81,7 +104,20 @@ export function KanbanBoard() {
     const taskToMove = tasks.find(t => t.id === taskId);
     if (!taskToMove) return;
 
-    setTasks((prev) => prev.map((t) => (t.id === taskId ? { ...t, columnId: targetColumnId } : t)));
+    setTasks((prev) =>
+      prev.map((t) => {
+        if (t.id === taskId) {
+          const updatedTask: Task = { ...t, columnId: targetColumnId };
+          if (targetColumnId === 'completed') {
+            updatedTask.completedAt = new Date().toISOString();
+          } else {
+            delete updatedTask.completedAt;
+          }
+          return updatedTask;
+        }
+        return t;
+      })
+    );
 
     if (sourceColumnId !== 'completed' && targetColumnId === 'completed') {
       try {

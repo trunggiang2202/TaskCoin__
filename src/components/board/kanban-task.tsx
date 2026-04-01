@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { GripVertical, MoreHorizontal, CircleDollarSign, Edit, Trash2, ChevronUp, ChevronDown } from 'lucide-react';
+import { GripVertical, MoreHorizontal, CircleDollarSign, Edit, Trash2, ChevronUp, ChevronDown, Repeat } from 'lucide-react';
 import { Card, CardContent, CardTitle } from '@/components/ui/card';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
@@ -77,9 +77,17 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask }: KanbanTaskProps
                 </Button>
             </div>
 
-            <div className="flex items-center pt-2">
-              <CircleDollarSign className="h-4 w-4 mr-1 text-yellow-500" />
-              <span className="text-sm font-medium text-muted-foreground">{task.points} coin</span>
+            <div className="flex items-center gap-4 pt-2">
+              <div className="flex items-center">
+                <CircleDollarSign className="h-4 w-4 mr-1 text-yellow-500" />
+                <span className="text-sm font-medium text-muted-foreground">{task.points} coin</span>
+              </div>
+              {task.isRecurring && (
+                <div className="flex items-center text-muted-foreground">
+                  <Repeat className="h-4 w-4 mr-1" />
+                  <span className="text-sm font-medium">Hàng ngày</span>
+                </div>
+              )}
             </div>
           </div>
           

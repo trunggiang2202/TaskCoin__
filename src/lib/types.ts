@@ -13,6 +13,8 @@ export interface Task {
   title: string;
   points: number;
   subtasks?: Subtask[];
+  isRecurring?: boolean;
+  completedAt?: string;
 }
 
 export interface Column {

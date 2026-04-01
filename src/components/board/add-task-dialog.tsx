@@ -16,11 +16,13 @@ import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { Task, ColumnId } from '@/lib/types';
-import { CircleDollarSign } from 'lucide-react';
+import { CircleDollarSign, Repeat } from 'lucide-react';
+import { Switch } from '@/components/ui/switch';
 
 const taskSchema = z.object({
   title: z.string().min(1, 'Title is required'),
   points: z.coerce.number().min(1, 'Please select a difficulty level'),
+  isRecurring: z.boolean().default(false),
 });
 
 type TaskFormValues = z.infer<typeof taskSchema>;
@@ -39,6 +41,7 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
     defaultValues: {
       title: '',
       points: 10,
+      isRecurring: false,
     },
   });
   
@@ -47,9 +50,10 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
       form.reset({
         title: taskToEdit.title,
         points: taskToEdit.points,
+        isRecurring: taskToEdit.isRecurring || false,
       });
     } else {
-      form.reset({ title: '', points: 10 });
+      form.reset({ title: '', points: 10, isRecurring: false });
     }
   }, [taskToEdit, isOpen, form]);
 
@@ -125,6 +129,24 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
                     </RadioGroup>
                   </FormControl>
                   <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="isRecurring"
+              render={({ field }) => (
+                <FormItem className="flex flex-row items-center justify-between rounded-md border p-3">
+                  <FormLabel className="flex items-center gap-2 font-normal">
+                    <Repeat className="h-4 w-4 text-muted-foreground" />
+                    Lặp lại hàng ngày
+                  </FormLabel>
+                  <FormControl>
+                    <Switch
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                  </FormControl>
                 </FormItem>
               )}
             />
