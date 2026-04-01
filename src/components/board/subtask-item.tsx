@@ -5,7 +5,7 @@ import { Subtask } from '@/lib/types';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Plus, Trash2 } from 'lucide-react';
+import { Plus, Trash2, Edit } from 'lucide-react';
 
 interface SubtaskItemProps {
   subtask: Subtask;
@@ -17,9 +17,18 @@ interface SubtaskItemProps {
 export function SubtaskItem({ subtask, onUpdate, onDelete, level }: SubtaskItemProps) {
   const [newSubtaskTitle, setNewSubtaskTitle] = useState('');
   const [isAdding, setIsAdding] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [editedTitle, setEditedTitle] = useState(subtask.title);
 
   const handleToggleCompleted = () => {
     onUpdate({ ...subtask, completed: !subtask.completed });
+  };
+  
+  const handleUpdateTitle = () => {
+    if (editedTitle.trim() !== '' && editedTitle !== subtask.title) {
+        onUpdate({ ...subtask, title: editedTitle });
+    }
+    setIsEditing(false);
   };
 
   const handleAddSubtask = () => {
@@ -55,10 +64,33 @@ export function SubtaskItem({ subtask, onUpdate, onDelete, level }: SubtaskItemP
           checked={subtask.completed}
           onCheckedChange={handleToggleCompleted}
         />
-        <label htmlFor={subtask.id} className={`text-sm ${subtask.completed ? 'line-through text-muted-foreground' : ''}`}>
-          {subtask.title}
-        </label>
+        {isEditing ? (
+            <Input
+                value={editedTitle}
+                onChange={(e) => setEditedTitle(e.target.value)}
+                onBlur={handleUpdateTitle}
+                onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleUpdateTitle();
+                    }
+                    if (e.key === 'Escape') {
+                        setIsEditing(false);
+                        setEditedTitle(subtask.title);
+                    }
+                }}
+                className="h-8"
+                autoFocus
+            />
+        ) : (
+            <label htmlFor={subtask.id} className={`text-sm ${subtask.completed ? 'line-through text-muted-foreground' : ''}`}>
+              {subtask.title}
+            </label>
+        )}
         <div className="ml-auto flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => { setIsEditing(true); setEditedTitle(subtask.title); }}>
+                <Edit className="h-4 w-4" />
+            </Button>
             <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => setIsAdding(!isAdding)}>
                 <Plus className="h-4 w-4" />
             </Button>
@@ -73,7 +105,7 @@ export function SubtaskItem({ subtask, onUpdate, onDelete, level }: SubtaskItemP
             placeholder="Add subtask..."
             value={newSubtaskTitle}
             onChange={(e) => setNewSubtaskTitle(e.target.value)}
-            onKeyDown={e => e.key === 'Enter' && handleAddSubtask()}
+            onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); handleAddSubtask(); } }}
             className="h-8"
           />
           <Button onClick={handleAddSubtask} className="h-8">Add</Button>
