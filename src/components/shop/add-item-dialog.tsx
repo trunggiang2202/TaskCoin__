@@ -128,7 +128,7 @@ export function AddShopItemDialog({ isOpen, onOpenChange, onSave, itemToEdit }: 
                 <FormItem>
                   <FormLabel>Product Image</FormLabel>
                   {imageUrlValue && (
-                    <div className="relative mt-2 w-full aspect-video rounded-md overflow-hidden bg-muted">
+                    <div className="relative mt-2 w-full h-64 rounded-md overflow-hidden bg-muted">
                         <Image
                             src={imageUrlValue}
                             alt="Image preview"

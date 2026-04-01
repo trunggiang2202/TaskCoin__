@@ -69,7 +69,7 @@ export function ShopItemCard({ item, onPurchase, onUnpurchase, onEdit, onDelete 
                       src={item.imageUrl || placeholderImg}
                       alt={item.name}
                       fill
-                      className="object-cover"
+                      className="object-contain"
                   />
               </div>
             </a>
