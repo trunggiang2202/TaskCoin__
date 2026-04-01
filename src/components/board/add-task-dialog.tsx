@@ -97,9 +97,10 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
                     <Checkbox
                       checked={field.value}
                       onCheckedChange={field.onChange}
+                      id="isRecurring"
                     />
                   </FormControl>
-                  <FormLabel className="font-normal cursor-pointer">
+                  <FormLabel htmlFor="isRecurring" className="font-normal cursor-pointer">
                     Repeat
                   </FormLabel>
                 </FormItem>
@@ -113,39 +114,41 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
                 <FormItem className="space-y-3">
                   <FormLabel>Reward</FormLabel>
                   <FormControl>
-                    <RadioGroup
-                      onValueChange={field.onChange}
-                      defaultValue={`${field.value}`}
-                      className="flex space-x-4"
-                    >
-                      <FormItem className="flex items-center space-x-2 space-y-0">
-                        <FormControl>
-                          <RadioGroupItem value="5" id="points-easy" />
-                        </FormControl>
-                        <FormLabel htmlFor="points-easy" className="font-normal flex items-center gap-1.5">
-                          <CircleDollarSign className="h-4 w-4 text-yellow-500" />
-                          5 coin
-                        </FormLabel>
-                      </FormItem>
-                      <FormItem className="flex items-center space-x-2 space-y-0">
-                        <FormControl>
-                          <RadioGroupItem value="10" id="points-medium" />
-                        </FormControl>
-                        <FormLabel htmlFor="points-medium" className="font-normal flex items-center gap-1.5">
-                          <CircleDollarSign className="h-4 w-4 text-yellow-500" />
-                          10 coin
-                        </FormLabel>
-                      </FormItem>
-                      <FormItem className="flex items-center space-x-2 space-y-0">
-                        <FormControl>
-                          <RadioGroupItem value="20" id="points-hard" />
-                        </FormControl>
-                        <FormLabel htmlFor="points-hard" className="font-normal flex items-center gap-1.5">
-                          <CircleDollarSign className="h-4 w-4 text-yellow-500" />
-                          20 coin
-                        </FormLabel>
-                      </FormItem>
-                    </RadioGroup>
+                    <div className="border rounded-lg p-3">
+                      <RadioGroup
+                        onValueChange={field.onChange}
+                        defaultValue={`${field.value}`}
+                        className="flex justify-around"
+                      >
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="5" id="points-easy" />
+                          </FormControl>
+                          <FormLabel htmlFor="points-easy" className="font-normal flex items-center gap-1.5 cursor-pointer">
+                            <CircleDollarSign className="h-4 w-4 text-yellow-500" />
+                            5 coin
+                          </FormLabel>
+                        </FormItem>
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="10" id="points-medium" />
+                          </FormControl>
+                          <FormLabel htmlFor="points-medium" className="font-normal flex items-center gap-1.5 cursor-pointer">
+                            <CircleDollarSign className="h-4 w-4 text-yellow-500" />
+                            10 coin
+                          </FormLabel>
+                        </FormItem>
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="20" id="points-hard" />
+                          </FormControl>
+                          <FormLabel htmlFor="points-hard" className="font-normal flex items-center gap-1.5 cursor-pointer">
+                            <CircleDollarSign className="h-4 w-4 text-yellow-500" />
+                            20 coin
+                          </FormLabel>
+                        </FormItem>
+                      </RadioGroup>
+                    </div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
