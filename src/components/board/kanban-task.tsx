@@ -97,7 +97,7 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask, onCompleteTask }:
                 </Button>
             </div>
 
-            <div className="flex items-center gap-4 pt-2">
+            <div className="flex items-center gap-4">
               <div className="flex items-center">
                 <CircleDollarSign className="h-4 w-4 mr-1 text-yellow-500" />
                 <span className="text-sm font-medium text-muted-foreground">{task.points} coin</span>

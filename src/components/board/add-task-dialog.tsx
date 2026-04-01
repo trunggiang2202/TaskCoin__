@@ -111,7 +111,7 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
               name="points"
               render={({ field }) => (
                 <FormItem className="space-y-3">
-                  <FormLabel>Mức thưởng</FormLabel>
+                  <FormLabel>Reward</FormLabel>
                   <FormControl>
                     <RadioGroup
                       onValueChange={field.onChange}
