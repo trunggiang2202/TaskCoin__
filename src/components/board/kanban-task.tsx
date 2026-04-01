@@ -75,7 +75,7 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask, onCompleteTask }:
   return (
     <>
       <Card
-        draggable={task.columnId !== 'completed'}
+        draggable={true}
         onDragStart={handleDragStart}
         onDragEnd={handleDragEnd}
         className={`cursor-grab active:cursor-grabbing transition-opacity ${
@@ -128,7 +128,7 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask, onCompleteTask }:
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            {task.columnId !== 'completed' && <GripVertical className="h-6 w-6 text-muted-foreground/50" />}
+            <GripVertical className="h-6 w-6 text-muted-foreground/50" />
           </div>
         </div>
 
