@@ -22,7 +22,7 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask, onCompleteTask }:
   const [isDragging, setIsDragging] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [newSubtaskTitle, setNewSubtaskTitle] = useState('');
-  const [isExpanded, setIsExpanded] = useState(true);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const handleDragStart = (e: React.DragEvent<HTMLDivElement>) => {
     e.dataTransfer.setData('taskId', task.id);
