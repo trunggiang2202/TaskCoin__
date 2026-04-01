@@ -35,8 +35,8 @@ export function BoardHeader() {
     <header className="border-b">
       <div className="flex h-16 items-center px-4 md:px-6">
         <div className="flex items-center gap-2">
-          <Coins className="w-8 h-8 text-primary" />
-          <h1 className="text-2xl font-bold tracking-tight text-primary">TaskCoin</h1>
+          <Coins className="w-8 h-8 text-yellow-500" />
+          <h1 className="text-2xl font-bold tracking-tight text-yellow-500">TaskCoin</h1>
         </div>
         <div className="ml-auto flex items-center space-x-4">
           <UserNav totalPoints={totalPoints} />
