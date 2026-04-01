@@ -14,9 +14,10 @@ interface KanbanColumnProps {
   onAddTask: (task: Omit<Task, 'id' | 'columnId'>, columnId: ColumnId) => void;
   onUpdateTask: (task: Task) => void;
   onDeleteTask: (taskId: string) => void;
+  onCompleteTask: (taskId: string) => void;
 }
 
-export function KanbanColumn({ column, tasks, onDrop, onAddTask, onUpdateTask, onDeleteTask }: KanbanColumnProps) {
+export function KanbanColumn({ column, tasks, onDrop, onAddTask, onUpdateTask, onDeleteTask, onCompleteTask }: KanbanColumnProps) {
   const [isDraggingOver, setIsDraggingOver] = useState(false);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
@@ -51,15 +52,23 @@ export function KanbanColumn({ column, tasks, onDrop, onAddTask, onUpdateTask, o
             {tasks.length}
           </span>
         </div>
-        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setIsAddModalOpen(true)}>
-          <Plus className="h-5 w-5" />
-          <span className="sr-only">Add task</span>
-        </Button>
+        {column.id !== 'completed' && (
+          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setIsAddModalOpen(true)}>
+            <Plus className="h-5 w-5" />
+            <span className="sr-only">Add task</span>
+          </Button>
+        )}
       </div>
 
       <div className="flex-1 p-4 space-y-4 overflow-y-auto min-h-[200px]">
         {tasks.map((task) => (
-          <KanbanTask key={task.id} task={task} onUpdateTask={onUpdateTask} onDeleteTask={onDeleteTask} />
+          <KanbanTask 
+            key={task.id} 
+            task={task} 
+            onUpdateTask={onUpdateTask} 
+            onDeleteTask={onDeleteTask} 
+            onCompleteTask={onCompleteTask}
+          />
         ))}
       </div>
       <AddTaskDialog 

@@ -95,11 +95,60 @@ export function KanbanBoard() {
     setTasks((prev) => prev.filter((task) => task.id !== taskId));
   };
   
+  const triggerCelebration = async (task: Task) => {
+    try {
+      const currentPoints = JSON.parse(localStorage.getItem('kudos-board-points') || '0');
+      const newTotalPoints = currentPoints + task.points;
+      
+      window.dispatchEvent(new CustomEvent('update-points', { detail: newTotalPoints }));
+      
+      const completedTasksCount = tasks.filter(t => t.columnId === 'completed').length + 1;
+      const tasksToday = completedTasksCount; // Simplified for now
+      
+      const motivation = await getMotivation({
+          userName: "Alex",
+          taskTitle: task.title,
+          bonusPointsEarned: task.points,
+          completedTasksCount: completedTasksCount,
+          totalTasks: tasks.length,
+          tasksToday: tasksToday,
+          totalBonusPoints: newTotalPoints
+      });
+      setCelebration(motivation);
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Uh oh! Something went wrong.",
+        description: "We couldn't get your motivational message. But great job anyway!",
+      })
+    }
+  };
+
+  const handleCompleteTask = (taskId: string) => {
+    const taskToMove = tasks.find(t => t.id === taskId);
+    if (!taskToMove || taskToMove.columnId === 'completed') return;
+
+    setTasks(prev => 
+      prev.map(t => {
+        if (t.id === taskId) {
+          return {
+            ...t,
+            columnId: 'completed',
+            completedAt: new Date().toISOString(),
+          }
+        }
+        return t;
+      })
+    );
+    
+    triggerCelebration(taskToMove);
+  };
+  
   const handleDrop = async (e: React.DragEvent<HTMLDivElement>, targetColumnId: ColumnId) => {
     const taskId = e.dataTransfer.getData('taskId');
     const sourceColumnId = e.dataTransfer.getData('sourceColumnId') as ColumnId;
     
-    if (!taskId || !sourceColumnId) return;
+    if (!taskId || !sourceColumnId || targetColumnId === sourceColumnId) return;
 
     const taskToMove = tasks.find(t => t.id === taskId);
     if (!taskToMove) return;
@@ -120,32 +169,7 @@ export function KanbanBoard() {
     );
 
     if (sourceColumnId !== 'completed' && targetColumnId === 'completed') {
-      try {
-        const currentPoints = JSON.parse(localStorage.getItem('kudos-board-points') || '0');
-        const newTotalPoints = currentPoints + taskToMove.points;
-        
-        window.dispatchEvent(new CustomEvent('update-points', { detail: newTotalPoints }));
-        
-        const tasksToday = tasks.filter(t => t.columnId === 'completed').length + 1; // including current one
-        const totalTasks = tasks.length;
-        
-        const motivation = await getMotivation({
-            userName: "Alex",
-            taskTitle: taskToMove.title,
-            bonusPointsEarned: taskToMove.points,
-            completedTasksCount: tasks.filter(t => t.columnId === 'completed').length + 1,
-            totalTasks: totalTasks,
-            tasksToday: tasksToday,
-            totalBonusPoints: newTotalPoints
-        });
-        setCelebration(motivation);
-      } catch (error) {
-        toast({
-          variant: "destructive",
-          title: "Uh oh! Something went wrong.",
-          description: "We couldn't get your motivational message. But great job anyway!",
-        })
-      }
+      triggerCelebration(taskToMove);
     }
   };
 
@@ -166,6 +190,7 @@ export function KanbanBoard() {
             onAddTask={handleAddTask}
             onUpdateTask={handleUpdateTask}
             onDeleteTask={handleDeleteTask}
+            onCompleteTask={handleCompleteTask}
           />
         ))}
       </div>

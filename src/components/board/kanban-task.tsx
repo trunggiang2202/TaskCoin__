@@ -1,22 +1,24 @@
 'use client';
 
 import { useState } from 'react';
-import { GripVertical, MoreHorizontal, CircleDollarSign, Edit, Trash2, ChevronUp, ChevronDown, Repeat } from 'lucide-react';
-import { Card, CardContent, CardTitle } from '@/components/ui/card';
+import { GripVertical, MoreHorizontal, CircleDollarSign, Edit, Trash2, ChevronUp, ChevronDown } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import type { Task, Subtask } from '@/lib/types';
 import { AddTaskDialog } from './add-task-dialog';
 import { SubtaskItem } from './subtask-item';
 import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
 
 interface KanbanTaskProps {
   task: Task;
   onUpdateTask: (task: Task) => void;
   onDeleteTask: (taskId: string) => void;
+  onCompleteTask: (taskId: string) => void;
 }
 
-export function KanbanTask({ task, onUpdateTask, onDeleteTask }: KanbanTaskProps) {
+export function KanbanTask({ task, onUpdateTask, onDeleteTask, onCompleteTask }: KanbanTaskProps) {
   const [isDragging, setIsDragging] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [newSubtaskTitle, setNewSubtaskTitle] = useState('');
@@ -58,10 +60,16 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask }: KanbanTaskProps
     setNewSubtaskTitle('');
   };
 
+  const handleComplete = (checked: boolean | 'indeterminate') => {
+    if(checked) {
+      onCompleteTask(task.id);
+    }
+  }
+
   return (
     <>
       <Card
-        draggable
+        draggable={task.columnId !== 'completed'}
         onDragStart={handleDragStart}
         onDragEnd={handleDragEnd}
         className={`cursor-grab active:cursor-grabbing transition-opacity ${
@@ -69,9 +77,16 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask }: KanbanTaskProps
         }`}
       >
         <div className="flex items-start p-4">
+          <Checkbox 
+            id={`task-complete-${task.id}`}
+            checked={task.columnId === 'completed'}
+            onCheckedChange={handleComplete}
+            disabled={task.columnId === 'completed'}
+            className="mr-3 mt-1"
+          />
           <div className="flex-1 space-y-1">
             <div className="flex items-center justify-between">
-                <CardTitle className="text-base font-semibold">{task.title}</CardTitle>
+                <label htmlFor={`task-complete-${task.id}`} className={`text-base font-semibold ${task.columnId === 'completed' ? 'line-through text-muted-foreground' : 'cursor-pointer'}`}>{task.title}</label>
                 <Button variant="ghost" size="icon" className="h-8 w-8 -mr-2" onClick={(e) => { e.stopPropagation(); setIsExpanded(!isExpanded); }}>
                     {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                 </Button>
@@ -108,11 +123,11 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask }: KanbanTaskProps
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <GripVertical className="h-6 w-6 text-muted-foreground/50" />
+            {task.columnId !== 'completed' && <GripVertical className="h-6 w-6 text-muted-foreground/50" />}
           </div>
         </div>
 
-        {isExpanded && <CardContent className="pt-0 px-4 pb-4">
+        {isExpanded && (task.subtasks?.length || 0) > 0 && <CardContent className="pt-0 px-4 pb-4">
             <div className="border-t -mx-4 my-2"></div>
             <h3 className="text-sm font-semibold mb-2">Checklist</h3>
             <div className="space-y-1">
@@ -126,7 +141,11 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask }: KanbanTaskProps
                     />
                 ))}
             </div>
-            <div className="flex items-center gap-2 mt-4">
+        </CardContent>}
+        
+        {isExpanded && task.columnId !== 'completed' && <CardContent className="pt-0 px-4 pb-4">
+             {(task.subtasks?.length || 0) > 0 && <div className="border-t -mx-4 my-2"></div>}
+            <div className="flex items-center gap-2 mt-2">
                 <Input 
                     placeholder="Add subtask..."
                     value={newSubtaskTitle}
