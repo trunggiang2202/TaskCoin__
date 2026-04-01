@@ -84,8 +84,7 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask }: KanbanTaskProps
               </div>
               {task.isRecurring && (
                 <div className="flex items-center text-muted-foreground">
-                  <Repeat className="h-4 w-4 mr-1" />
-                  <span className="text-sm font-medium">Hàng ngày</span>
+                  <span className="text-sm font-medium">Repeat</span>
                 </div>
               )}
             </div>

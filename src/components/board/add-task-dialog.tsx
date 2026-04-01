@@ -16,7 +16,7 @@ import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { Task, ColumnId } from '@/lib/types';
-import { CircleDollarSign, Repeat } from 'lucide-react';
+import { CircleDollarSign } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 
 const taskSchema = z.object({
@@ -99,9 +99,8 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
                       onCheckedChange={field.onChange}
                     />
                   </FormControl>
-                  <FormLabel className="font-normal flex items-center gap-2 cursor-pointer">
-                    <Repeat className="h-4 w-4 text-muted-foreground" />
-                    Lặp lại hàng ngày
+                  <FormLabel className="font-normal cursor-pointer">
+                    Repeat
                   </FormLabel>
                 </FormItem>
               )}
