@@ -134,7 +134,7 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask, onCompleteTask }:
 
         {isExpanded && (task.subtasks?.length || 0) > 0 && <CardContent className="pt-0 px-4 pb-4">
             <div className="border-t -mx-4 my-2"></div>
-            <h3 className="text-sm font-semibold mb-2">Checklist</h3>
+            <h3 className="text-sm font-semibold mb-2">Sub-task</h3>
             <div className="space-y-1">
                 {(task.subtasks || []).map((subtask, index) => (
                     <SubtaskItem 
