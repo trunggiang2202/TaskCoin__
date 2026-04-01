@@ -12,7 +12,7 @@ export function KanbanBoard() {
   useEffect(() => {
     setIsClient(true);
     try {
-      const savedTasks = localStorage.getItem('kudos-board-tasks');
+      const savedTasks = localStorage.getItem('task-coin-tasks');
       const tasksFromStorage: Task[] = savedTasks ? JSON.parse(savedTasks) : initialTasks;
       
       const today = new Date();
@@ -41,10 +41,10 @@ export function KanbanBoard() {
 
       setTasks(processedTasks);
       
-      const savedPoints = localStorage.getItem('kudos-board-points');
+      const savedPoints = localStorage.getItem('task-coin-points');
       if (!savedPoints) {
         const initialPoints = 1_000_000_000;
-        localStorage.setItem('kudos-board-points', JSON.stringify(initialPoints));
+        localStorage.setItem('task-coin-points', JSON.stringify(initialPoints));
         window.dispatchEvent(new CustomEvent('update-points', { detail: initialPoints }));
       }
     } catch (error) {
@@ -55,7 +55,7 @@ export function KanbanBoard() {
 
   useEffect(() => {
     if(isClient) {
-      localStorage.setItem('kudos-board-tasks', JSON.stringify(tasks));
+      localStorage.setItem('task-coin-tasks', JSON.stringify(tasks));
     }
   }, [tasks, isClient]);
 
@@ -86,7 +86,7 @@ export function KanbanBoard() {
     const originalTask = tasks.find((t) => t.id === updatedTask.id);
 
     if (originalTask && originalTask.columnId === 'completed' && updatedTask.columnId !== 'completed') {
-      const currentPoints = JSON.parse(localStorage.getItem('kudos-board-points') || '0');
+      const currentPoints = JSON.parse(localStorage.getItem('task-coin-points') || '0');
       const newTotalPoints = currentPoints - originalTask.points;
       window.dispatchEvent(new CustomEvent('update-points', { detail: newTotalPoints }));
     }
@@ -99,7 +99,7 @@ export function KanbanBoard() {
   };
   
   const triggerPointUpdate = (task: Task) => {
-      const currentPoints = JSON.parse(localStorage.getItem('kudos-board-points') || '0');
+      const currentPoints = JSON.parse(localStorage.getItem('task-coin-points') || '0');
       const newTotalPoints = currentPoints + task.points;
       window.dispatchEvent(new CustomEvent('update-points', { detail: newTotalPoints }));
   };
@@ -151,7 +151,7 @@ export function KanbanBoard() {
     if (sourceColumnId !== 'completed' && targetColumnId === 'completed') {
       triggerPointUpdate(taskToMove);
     } else if (sourceColumnId === 'completed' && targetColumnId !== 'completed') {
-      const currentPoints = JSON.parse(localStorage.getItem('kudos-board-points') || '0');
+      const currentPoints = JSON.parse(localStorage.getItem('task-coin-points') || '0');
       const newTotalPoints = currentPoints - taskToMove.points;
       window.dispatchEvent(new CustomEvent('update-points', { detail: newTotalPoints }));
     }

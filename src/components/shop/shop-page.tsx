@@ -19,7 +19,7 @@ export function ShopPage() {
   useEffect(() => {
     setIsClient(true);
     try {
-      const savedItems = localStorage.getItem('kudos-board-shop-items');
+      const savedItems = localStorage.getItem('task-coin-shop-items');
       setItems(savedItems ? JSON.parse(savedItems) : initialShopItems);
     } catch (error) {
       console.error("Failed to parse shop items from localStorage", error);
@@ -29,7 +29,7 @@ export function ShopPage() {
 
   useEffect(() => {
     if (isClient) {
-      localStorage.setItem('kudos-board-shop-items', JSON.stringify(items));
+      localStorage.setItem('task-coin-shop-items', JSON.stringify(items));
     }
   }, [items, isClient]);
   
@@ -58,7 +58,7 @@ export function ShopPage() {
   };
   
   const handlePurchaseItem = (item: ShopItem) => {
-     const currentPoints = JSON.parse(localStorage.getItem('kudos-board-points') || '0');
+     const currentPoints = JSON.parse(localStorage.getItem('task-coin-points') || '0');
      if (currentPoints < item.price) {
         toast({
             variant: "destructive",
@@ -80,7 +80,7 @@ export function ShopPage() {
   };
   
   const handleUnpurchaseItem = (item: ShopItem) => {
-    const currentPoints = JSON.parse(localStorage.getItem('kudos-board-points') || '0');
+    const currentPoints = JSON.parse(localStorage.getItem('task-coin-points') || '0');
     const newTotalPoints = currentPoints + item.price;
     window.dispatchEvent(new CustomEvent('update-points', { detail: newTotalPoints }));
 

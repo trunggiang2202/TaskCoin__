@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'KudosBoard',
+  title: 'TaskCoin',
   description: 'A Kanban board with a rewarding twist.',
 };
 

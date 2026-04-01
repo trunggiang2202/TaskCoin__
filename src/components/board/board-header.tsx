@@ -1,6 +1,6 @@
 'use client';
 
-import { Sparkles } from 'lucide-react';
+import { Coins } from 'lucide-react';
 import { UserNav } from '@/components/auth/user-nav';
 import { useState, useEffect } from 'react';
 
@@ -10,7 +10,7 @@ export function BoardHeader() {
   const [totalPoints, setTotalPoints] = useState(0);
 
   useEffect(() => {
-    const savedPoints = localStorage.getItem('kudos-board-points');
+    const savedPoints = localStorage.getItem('task-coin-points');
     if (savedPoints) {
       setTotalPoints(JSON.parse(savedPoints));
     }
@@ -22,7 +22,7 @@ export function BoardHeader() {
       const customEvent = event as CustomEvent;
       const newTotal = customEvent.detail;
       setTotalPoints(newTotal);
-      localStorage.setItem('kudos-board-points', JSON.stringify(newTotal));
+      localStorage.setItem('task-coin-points', JSON.stringify(newTotal));
     };
 
     window.addEventListener('update-points', handlePointsUpdate);
@@ -35,8 +35,8 @@ export function BoardHeader() {
     <header className="border-b">
       <div className="flex h-16 items-center px-4 md:px-6">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-8 h-8 text-primary" />
-          <h1 className="text-2xl font-bold tracking-tight text-primary">KudosBoard</h1>
+          <Coins className="w-8 h-8 text-primary" />
+          <h1 className="text-2xl font-bold tracking-tight text-primary">TaskCoin</h1>
         </div>
         <div className="ml-auto flex items-center space-x-4">
           <UserNav totalPoints={totalPoints} />
