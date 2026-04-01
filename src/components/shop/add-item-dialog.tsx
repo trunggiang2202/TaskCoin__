@@ -49,22 +49,24 @@ export function AddShopItemDialog({ isOpen, onOpenChange, onSave, itemToEdit }: 
   const imageUrlValue = form.watch('imageUrl');
   
   useEffect(() => {
-    if (itemToEdit) {
-      form.reset({
-        name: itemToEdit.name,
-        price: itemToEdit.price,
-        imageUrl: itemToEdit.imageUrl,
-        productUrl: itemToEdit.productUrl,
-      });
-    } else {
-      form.reset({
-        name: '',
-        price: 0,
-        imageUrl: '',
-        productUrl: '',
-      });
+    if (isOpen) {
+      if (itemToEdit) {
+        form.reset({
+          name: itemToEdit.name,
+          price: itemToEdit.price,
+          imageUrl: itemToEdit.imageUrl,
+          productUrl: itemToEdit.productUrl,
+        });
+      } else {
+        form.reset({
+          name: '',
+          price: 0,
+          imageUrl: '',
+          productUrl: '',
+        });
+      }
     }
-  }, [itemToEdit, isOpen, form]);
+  }, [itemToEdit, isOpen, form.reset]);
 
   const onSubmit = (values: ItemFormValues) => {
     if (itemToEdit) {

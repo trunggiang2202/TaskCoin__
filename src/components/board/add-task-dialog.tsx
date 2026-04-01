@@ -46,16 +46,18 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
   });
   
   useEffect(() => {
-    if (taskToEdit) {
-      form.reset({
-        title: taskToEdit.title,
-        points: taskToEdit.points,
-        isRecurring: taskToEdit.isRecurring || false,
-      });
-    } else {
-      form.reset({ title: '', points: 10, isRecurring: false });
+    if (isOpen) {
+      if (taskToEdit) {
+        form.reset({
+          title: taskToEdit.title,
+          points: taskToEdit.points,
+          isRecurring: taskToEdit.isRecurring || false,
+        });
+      } else {
+        form.reset({ title: '', points: 10, isRecurring: false });
+      }
     }
-  }, [taskToEdit, isOpen, form]);
+  }, [taskToEdit, isOpen, form.reset]);
 
   const onSubmit = (values: TaskFormValues) => {
     if (taskToEdit) {
@@ -116,8 +118,8 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
                   <FormControl>
                     <div className="border rounded-lg p-3">
                       <RadioGroup
-                        onValueChange={field.onChange}
-                        defaultValue={`${field.value}`}
+                        onValueChange={(value) => field.onChange(parseInt(value, 10))}
+                        value={`${field.value}`}
                         className="flex justify-around"
                       >
                         <FormItem className="flex items-center space-x-2 space-y-0">
