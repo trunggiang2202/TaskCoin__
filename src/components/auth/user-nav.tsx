@@ -1,12 +1,9 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -20,25 +17,24 @@ type UserNavProps = {
 };
 
 export function UserNav({ totalPoints }: UserNavProps) {
-  const router = useRouter();
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
 
-  const handleLogout = () => {
-    router.push('/');
-  };
-
   if (!isClient) {
     return (
       <div className="flex items-center gap-4">
-        <Skeleton className="h-8 w-20 rounded-full" />
+        <div className="flex items-center gap-2 rounded-full bg-secondary px-3 py-1">
+            <Skeleton className="h-5 w-5 rounded-full" />
+            <Skeleton className="h-6 w-10" />
+        </div>
         <Skeleton className="h-10 w-10 rounded-full" />
       </div>
     );
   }
+
 
   return (
     <div className="flex items-center gap-4">
@@ -62,8 +58,6 @@ export function UserNav({ totalPoints }: UserNavProps) {
               <p className="text-xs leading-none text-muted-foreground">alex@example.com</p>
             </div>
           </DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
