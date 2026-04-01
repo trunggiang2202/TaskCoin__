@@ -4,16 +4,10 @@ import { useState, useEffect, useMemo } from 'react';
 import { initialTasks, initialColumns } from '@/lib/data';
 import type { Task, ColumnId, Subtask } from '@/lib/types';
 import { KanbanColumn } from './kanban-column';
-import { getMotivation } from '@/lib/actions';
-import type { ProgressMotivationOutput } from '@/ai/flows/progress-motivation-flow';
-import { CelebrationDialog } from './celebration-dialog';
-import { useToast } from '@/hooks/use-toast';
 
 export function KanbanBoard() {
   const [tasks, setTasks] = useState<Task[]>([]);
-  const [celebration, setCelebration] = useState<ProgressMotivationOutput | null>(null);
   const [isClient, setIsClient] = useState(false);
-  const { toast } = useToast();
 
   useEffect(() => {
     setIsClient(true);
@@ -104,33 +98,10 @@ export function KanbanBoard() {
     setTasks((prev) => prev.filter((task) => task.id !== taskId));
   };
   
-  const triggerCelebration = async (task: Task) => {
-    try {
+  const triggerPointUpdate = (task: Task) => {
       const currentPoints = JSON.parse(localStorage.getItem('kudos-board-points') || '0');
       const newTotalPoints = currentPoints + task.points;
-      
       window.dispatchEvent(new CustomEvent('update-points', { detail: newTotalPoints }));
-      
-      const completedTasksCount = tasks.filter(t => t.columnId === 'completed').length + 1;
-      const tasksToday = completedTasksCount; // Simplified for now
-      
-      const motivation = await getMotivation({
-          userName: "Alex",
-          taskTitle: task.title,
-          bonusPointsEarned: task.points,
-          completedTasksCount: completedTasksCount,
-          totalTasks: tasks.length,
-          tasksToday: tasksToday,
-          totalBonusPoints: newTotalPoints
-      });
-      setCelebration(motivation);
-    } catch (error) {
-      toast({
-        variant: "destructive",
-        title: "Uh oh! Something went wrong.",
-        description: "We couldn't get your motivational message. But great job anyway!",
-      })
-    }
   };
 
   const handleCompleteTask = (taskId: string) => {
@@ -150,10 +121,10 @@ export function KanbanBoard() {
       })
     );
     
-    triggerCelebration(taskToMove);
+    triggerPointUpdate(taskToMove);
   };
   
-  const handleDrop = async (e: React.DragEvent<HTMLDivElement>, targetColumnId: ColumnId) => {
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>, targetColumnId: ColumnId) => {
     const taskId = e.dataTransfer.getData('taskId');
     const sourceColumnId = e.dataTransfer.getData('sourceColumnId') as ColumnId;
     
@@ -178,7 +149,7 @@ export function KanbanBoard() {
     );
 
     if (sourceColumnId !== 'completed' && targetColumnId === 'completed') {
-      triggerCelebration(taskToMove);
+      triggerPointUpdate(taskToMove);
     } else if (sourceColumnId === 'completed' && targetColumnId !== 'completed') {
       const currentPoints = JSON.parse(localStorage.getItem('kudos-board-points') || '0');
       const newTotalPoints = currentPoints - taskToMove.points;
@@ -207,7 +178,6 @@ export function KanbanBoard() {
           />
         ))}
       </div>
-      {celebration && <CelebrationDialog motivation={celebration} onOpenChange={(open) => !open && setCelebration(null)} />}
     </div>
   );
 }
