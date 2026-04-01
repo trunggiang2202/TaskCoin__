@@ -87,6 +87,14 @@ export function ShopPage() {
     setItems(items.map(i => i.id === item.id ? { ...i, purchased: false } : i));
   };
 
+  const handleRefreshItem = (item: ShopItem) => {
+    setItems(items.map(i => i.id === item.id ? { ...i, purchased: false } : i));
+    toast({
+        title: "Item refreshed!",
+        description: `${item.name} is available for purchase again.`,
+    });
+  };
+
   if (!isClient) {
     return null; // Or a skeleton loader
   }
@@ -106,6 +114,7 @@ export function ShopPage() {
             item={item}
             onPurchase={handlePurchaseItem}
             onUnpurchase={handleUnpurchaseItem}
+            onRefresh={handleRefreshItem}
             onEdit={() => handleOpenDialog(item)}
             onDelete={() => handleDeleteItem(item.id)}
           />

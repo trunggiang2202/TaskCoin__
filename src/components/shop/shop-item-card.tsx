@@ -17,18 +17,19 @@ import {
   DropdownMenuSeparator,
   DropdownMenuLabel
 } from '@/components/ui/dropdown-menu';
-import { CircleDollarSign, MoreVertical, Edit, Trash2, ChevronDown } from 'lucide-react';
+import { CircleDollarSign, MoreVertical, Edit, Trash2, ChevronDown, RefreshCw, Undo2 } from 'lucide-react';
 import type { ShopItem } from '@/lib/types';
 
 interface ShopItemCardProps {
   item: ShopItem;
   onPurchase: (item: ShopItem) => void;
   onUnpurchase: (item: ShopItem) => void;
+  onRefresh: (item: ShopItem) => void;
   onEdit: () => void;
   onDelete: () => void;
 }
 
-export function ShopItemCard({ item, onPurchase, onUnpurchase, onEdit, onDelete }: ShopItemCardProps) {
+export function ShopItemCard({ item, onPurchase, onUnpurchase, onRefresh, onEdit, onDelete }: ShopItemCardProps) {
   const placeholderImg = "https://placehold.co/600x400/E2E8F0/A0AEC0?text=No+Image";
 
   const handleDropdownClick = (e: React.MouseEvent) => {
@@ -88,13 +89,18 @@ export function ShopItemCard({ item, onPurchase, onUnpurchase, onEdit, onDelete 
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Status</DropdownMenuLabel>
+                        <DropdownMenuLabel>Change Status</DropdownMenuLabel>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem disabled={!item.purchased} onClick={() => onUnpurchase(item)}>
-                            Not Purchased
-                        </DropdownMenuItem>
                         <DropdownMenuItem disabled={item.purchased} onClick={() => onPurchase(item)}>
-                            Purchased
+                            Mark as Purchased
+                        </DropdownMenuItem>
+                        <DropdownMenuItem disabled={!item.purchased} onClick={() => onUnpurchase(item)}>
+                            <Undo2 className="mr-2 h-4 w-4" />
+                            <span>Undo Purchase (Refund)</span>
+                        </DropdownMenuItem>
+                         <DropdownMenuItem disabled={!item.purchased} onClick={() => onRefresh(item)}>
+                            <RefreshCw className="mr-2 h-4 w-4" />
+                            <span>Refresh (No Refund)</span>
                         </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
