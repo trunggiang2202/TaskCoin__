@@ -11,7 +11,6 @@ export interface Task {
   id: string;
   columnId: ColumnId;
   title: string;
-  description?: string;
   points: number;
   subtasks?: Subtask[];
 }

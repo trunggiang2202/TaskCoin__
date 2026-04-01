@@ -77,9 +77,6 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask }: KanbanTaskProps
                 </Button>
             </div>
 
-            {task.description && (
-              <CardDescription className="text-sm">{task.description}</CardDescription>
-            )}
             <div className="flex items-center pt-2">
               <Star className="h-4 w-4 mr-1 text-yellow-500" />
               <span className="text-sm font-medium text-muted-foreground">{task.points} points</span>
@@ -103,7 +100,6 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask }: KanbanTaskProps
                   <span>Delete</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
-            </DropdownMenu>
              <GripVertical className="h-6 w-6 text-muted-foreground/50" />
           </div>
         </div>

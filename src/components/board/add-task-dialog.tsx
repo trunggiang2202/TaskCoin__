@@ -14,14 +14,13 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { Task, ColumnId } from '@/lib/types';
 
 const taskSchema = z.object({
   title: z.string().min(1, 'Title is required'),
-  description: z.string().optional(),
-  points: z.coerce.number().min(0, 'Points must be positive'),
+  points: z.coerce.number().min(1, 'Please select a difficulty level'),
 });
 
 type TaskFormValues = z.infer<typeof taskSchema>;
@@ -39,7 +38,6 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
     resolver: zodResolver(taskSchema),
     defaultValues: {
       title: '',
-      description: '',
       points: 10,
     },
   });
@@ -48,7 +46,7 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
     if (taskToEdit) {
       form.reset(taskToEdit);
     } else {
-      form.reset({ title: '', description: '', points: 10 });
+      form.reset({ title: '', points: 10 });
     }
   }, [taskToEdit, isOpen, form]);
 
@@ -71,7 +69,7 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 py-4">
             <FormField
               control={form.control}
               name="title"
@@ -87,25 +85,41 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
             />
             <FormField
               control={form.control}
-              name="description"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Description</FormLabel>
-                  <FormControl>
-                    <Textarea {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
               name="points"
               render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Bonus Points</FormLabel>
+                <FormItem className="space-y-3">
+                  <FormLabel>Mức độ</FormLabel>
                   <FormControl>
-                    <Input type="number" {...field} />
+                    <RadioGroup
+                      onValueChange={field.onChange}
+                      defaultValue={`${field.value}`}
+                      className="flex space-x-4"
+                    >
+                      <FormItem className="flex items-center space-x-2 space-y-0">
+                        <FormControl>
+                          <RadioGroupItem value="5" id="points-easy" />
+                        </FormControl>
+                        <FormLabel htmlFor="points-easy" className="font-normal">
+                          Dễ
+                        </FormLabel>
+                      </FormItem>
+                      <FormItem className="flex items-center space-x-2 space-y-0">
+                        <FormControl>
+                          <RadioGroupItem value="10" id="points-medium" />
+                        </FormControl>
+                        <FormLabel htmlFor="points-medium" className="font-normal">
+                          Trung bình
+                        </FormLabel>
+                      </FormItem>
+                      <FormItem className="flex items-center space-x-2 space-y-0">
+                        <FormControl>
+                          <RadioGroupItem value="20" id="points-hard" />
+                        </FormControl>
+                        <FormLabel htmlFor="points-hard" className="font-normal">
+                          Khó
+                        </FormLabel>
+                      </FormItem>
+                    </RadioGroup>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
