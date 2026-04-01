@@ -21,3 +21,12 @@ export interface Column {
   id: ColumnId;
   title: string;
 }
+
+export interface ShopItem {
+  id: string;
+  name: string;
+  price: number;
+  imageUrl: string;
+  productUrl: string;
+  purchased: boolean;
+}

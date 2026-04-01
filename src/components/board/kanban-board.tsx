@@ -39,7 +39,7 @@ export function KanbanBoard() {
             ...task,
             columnId: 'in-progress',
             completedAt: undefined,
-            subtasks: task.subtasks ? uncheckSubtasks(task.subtasks) : undefined
+            subtasks: task.subtasks ? uncheckSubtasks(subtask.subtasks) : undefined
           };
         }
         return task;
@@ -192,7 +192,7 @@ export function KanbanBoard() {
   }
 
   return (
-    <div className="px-4 md:px-6 py-4">
+    <div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         {(Object.keys(initialColumns) as ColumnId[]).map((columnId) => (
           <KanbanColumn

@@ -1,4 +1,4 @@
-import type { Task, Column, ColumnId } from '@/lib/types';
+import type { Task, Column, ColumnId, ShopItem } from '@/lib/types';
 
 export const initialTasks: Task[] = [
   { 
@@ -24,7 +24,7 @@ export const initialTasks: Task[] = [
         { id: 'subtask-4.2', title: 'Handle onDrop', completed: false, subtasks: [] },
     ]
   },
-  { id: 'task-5', columnId: 'in-progress', title: 'Develop login page', points: 20 },
+  { id: 'task-5', columnId: 'in-progress', title: 'Develop login page', points: 20, isRecurring: true },
   { id: 'task-6', columnId: 'completed', title: 'Define color palette', points: 5 },
   { id: 'task-7', columnId: 'completed', title: 'Research AI integration', points: 20 },
 ];
@@ -39,3 +39,22 @@ export const initialColumns: Record<ColumnId, Column> = {
     title: 'Completed',
   }
 };
+
+export const initialShopItems: ShopItem[] = [
+  {
+    id: 'shop-item-1',
+    name: 'New Cool Keyboard',
+    price: 500,
+    imageUrl: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=2065&auto=format&fit=crop',
+    productUrl: 'https://example.com/keyboard',
+    purchased: false,
+  },
+  {
+    id: 'shop-item-2',
+    name: 'Ergonomic Mouse',
+    price: 250,
+    imageUrl: 'https://images.unsplash.com/photo-1615663249873-42add643a758?q=80&w=2070&auto=format&fit=crop',
+    productUrl: 'https://example.com/mouse',
+    purchased: true,
+  },
+];
