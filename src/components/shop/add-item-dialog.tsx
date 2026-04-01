@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
+import Image from 'next/image';
 import {
   Dialog,
   DialogContent,
@@ -15,11 +16,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import type { ShopItem } from '@/lib/types';
+import { Upload } from 'lucide-react';
 
 const itemSchema = z.object({
   name: z.string().min(1, 'Item name is required'),
   price: z.coerce.number().min(0, 'Price must be a positive number'),
-  imageUrl: z.string().url('Must be a valid URL').or(z.literal('')),
+  imageUrl: z.string().default(''),
   productUrl: z.string().url('Must be a valid URL').or(z.literal('')),
 });
 
@@ -42,6 +44,9 @@ export function AddShopItemDialog({ isOpen, onOpenChange, onSave, itemToEdit }: 
       productUrl: '',
     },
   });
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const imageUrlValue = form.watch('imageUrl');
   
   useEffect(() => {
     if (itemToEdit) {
@@ -68,6 +73,17 @@ export function AddShopItemDialog({ isOpen, onOpenChange, onSave, itemToEdit }: 
       onSave(values);
     }
     onOpenChange(false);
+  };
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (loadEvent) => {
+        form.setValue('imageUrl', loadEvent.target?.result as string, { shouldValidate: true });
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   return (
@@ -104,19 +120,46 @@ export function AddShopItemDialog({ isOpen, onOpenChange, onSave, itemToEdit }: 
                 </FormItem>
               )}
             />
+            
             <FormField
               control={form.control}
               name="imageUrl"
-              render={({ field }) => (
+              render={() => (
                 <FormItem>
-                  <FormLabel>Image URL</FormLabel>
+                  <FormLabel>Product Image</FormLabel>
+                  {imageUrlValue && (
+                    <div className="relative mt-2 w-full aspect-video rounded-md overflow-hidden bg-muted">
+                        <Image
+                            src={imageUrlValue}
+                            alt="Image preview"
+                            fill
+                            className="object-contain"
+                        />
+                    </div>
+                  )}
                   <FormControl>
-                    <Input {...field} placeholder="https://example.com/image.png" />
+                    <Input 
+                      type="file" 
+                      className="hidden" 
+                      ref={fileInputRef}
+                      accept="image/png, image/jpeg, image/gif, image/webp"
+                      onChange={handleFileChange}
+                    />
                   </FormControl>
+                   <Button 
+                      type="button" 
+                      variant="outline" 
+                      className="w-full mt-2"
+                      onClick={() => fileInputRef.current?.click()}
+                    >
+                      <Upload className="mr-2 h-4 w-4" />
+                      {imageUrlValue ? 'Change Image' : 'Upload Image'}
+                    </Button>
                   <FormMessage />
                 </FormItem>
               )}
             />
+
             <FormField
               control={form.control}
               name="productUrl"
