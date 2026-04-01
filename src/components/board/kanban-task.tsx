@@ -61,10 +61,16 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask, onCompleteTask }:
   };
 
   const handleComplete = (checked: boolean | 'indeterminate') => {
-    if(checked) {
-      onCompleteTask(task.id);
+    if (checked) {
+      if (task.columnId !== 'completed') {
+        onCompleteTask(task.id);
+      }
+    } else {
+      if (task.columnId === 'completed') {
+        onUpdateTask({ ...task, columnId: 'in-progress', completedAt: undefined });
+      }
     }
-  }
+  };
 
   return (
     <>
@@ -81,7 +87,6 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask, onCompleteTask }:
             id={`task-complete-${task.id}`}
             checked={task.columnId === 'completed'}
             onCheckedChange={handleComplete}
-            disabled={task.columnId === 'completed'}
             className="mr-3 mt-1"
           />
           <div className="flex-1 space-y-1">

@@ -88,6 +88,14 @@ export function KanbanBoard() {
   };
 
   const handleUpdateTask = (updatedTask: Task) => {
+    const originalTask = tasks.find((t) => t.id === updatedTask.id);
+
+    if (originalTask && originalTask.columnId === 'completed' && updatedTask.columnId !== 'completed') {
+      const currentPoints = JSON.parse(localStorage.getItem('kudos-board-points') || '0');
+      const newTotalPoints = currentPoints - originalTask.points;
+      window.dispatchEvent(new CustomEvent('update-points', { detail: newTotalPoints }));
+    }
+    
     setTasks((prev) => prev.map((task) => (task.id === updatedTask.id ? updatedTask : task)));
   };
 
@@ -170,6 +178,10 @@ export function KanbanBoard() {
 
     if (sourceColumnId !== 'completed' && targetColumnId === 'completed') {
       triggerCelebration(taskToMove);
+    } else if (sourceColumnId === 'completed' && targetColumnId !== 'completed') {
+      const currentPoints = JSON.parse(localStorage.getItem('kudos-board-points') || '0');
+      const newTotalPoints = currentPoints - taskToMove.points;
+      window.dispatchEvent(new CustomEvent('update-points', { detail: newTotalPoints }));
     }
   };
 
