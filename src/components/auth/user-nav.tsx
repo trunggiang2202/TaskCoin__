@@ -12,6 +12,8 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Star } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 type UserNavProps = {
   totalPoints: number;
@@ -19,10 +21,24 @@ type UserNavProps = {
 
 export function UserNav({ totalPoints }: UserNavProps) {
   const router = useRouter();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleLogout = () => {
     router.push('/');
   };
+
+  if (!isClient) {
+    return (
+      <div className="flex items-center gap-4">
+        <Skeleton className="h-8 w-20 rounded-full" />
+        <Skeleton className="h-10 w-10 rounded-full" />
+      </div>
+    );
+  }
 
   return (
     <div className="flex items-center gap-4">
