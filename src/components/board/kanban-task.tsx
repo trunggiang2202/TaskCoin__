@@ -100,7 +100,8 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask }: KanbanTaskProps
                   <span>Delete</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
-             <GripVertical className="h-6 w-6 text-muted-foreground/50" />
+            </DropdownMenu>
+            <GripVertical className="h-6 w-6 text-muted-foreground/50" />
           </div>
         </div>
 
