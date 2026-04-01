@@ -17,7 +17,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { Task, ColumnId } from '@/lib/types';
 import { CircleDollarSign, Repeat } from 'lucide-react';
-import { Switch } from '@/components/ui/switch';
+import { Checkbox } from '@/components/ui/checkbox';
 
 const taskSchema = z.object({
   title: z.string().min(1, 'Title is required'),
@@ -87,6 +87,26 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
                 </FormItem>
               )}
             />
+
+            <FormField
+              control={form.control}
+              name="isRecurring"
+              render={({ field }) => (
+                <FormItem className="flex flex-row items-center gap-2 !space-y-0">
+                  <FormControl>
+                    <Checkbox
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                  </FormControl>
+                  <FormLabel className="font-normal flex items-center gap-2 cursor-pointer">
+                    <Repeat className="h-4 w-4 text-muted-foreground" />
+                    Lặp lại hàng ngày
+                  </FormLabel>
+                </FormItem>
+              )}
+            />
+            
             <FormField
               control={form.control}
               name="points"
@@ -129,24 +149,6 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
                     </RadioGroup>
                   </FormControl>
                   <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="isRecurring"
-              render={({ field }) => (
-                <FormItem className="flex flex-row items-center justify-between rounded-md border p-3">
-                  <FormLabel className="flex items-center gap-2 font-normal">
-                    <Repeat className="h-4 w-4 text-muted-foreground" />
-                    Lặp lại hàng ngày
-                  </FormLabel>
-                  <FormControl>
-                    <Switch
-                      checked={field.value}
-                      onCheckedChange={field.onChange}
-                    />
-                  </FormControl>
                 </FormItem>
               )}
             />
