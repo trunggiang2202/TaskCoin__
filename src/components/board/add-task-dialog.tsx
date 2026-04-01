@@ -16,6 +16,7 @@ import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { Task, ColumnId } from '@/lib/types';
+import { CircleDollarSign } from 'lucide-react';
 
 const taskSchema = z.object({
   title: z.string().min(1, 'Title is required'),
@@ -43,7 +44,10 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
   
   useEffect(() => {
     if (taskToEdit) {
-      form.reset(taskToEdit);
+      form.reset({
+        title: taskToEdit.title,
+        points: taskToEdit.points,
+      });
     } else {
       form.reset({ title: '', points: 10 });
     }
@@ -95,7 +99,8 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
                         <FormControl>
                           <RadioGroupItem value="5" id="points-easy" />
                         </FormControl>
-                        <FormLabel htmlFor="points-easy" className="font-normal">
+                        <FormLabel htmlFor="points-easy" className="font-normal flex items-center gap-1.5">
+                          <CircleDollarSign className="h-4 w-4 text-yellow-500" />
                           5 coin
                         </FormLabel>
                       </FormItem>
@@ -103,7 +108,8 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
                         <FormControl>
                           <RadioGroupItem value="10" id="points-medium" />
                         </FormControl>
-                        <FormLabel htmlFor="points-medium" className="font-normal">
+                        <FormLabel htmlFor="points-medium" className="font-normal flex items-center gap-1.5">
+                          <CircleDollarSign className="h-4 w-4 text-yellow-500" />
                           10 coin
                         </FormLabel>
                       </FormItem>
@@ -111,7 +117,8 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
                         <FormControl>
                           <RadioGroupItem value="20" id="points-hard" />
                         </FormControl>
-                        <FormLabel htmlFor="points-hard" className="font-normal">
+                        <FormLabel htmlFor="points-hard" className="font-normal flex items-center gap-1.5">
+                          <CircleDollarSign className="h-4 w-4 text-yellow-500" />
                           20 coin
                         </FormLabel>
                       </FormItem>
