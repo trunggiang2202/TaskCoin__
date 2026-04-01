@@ -67,12 +67,13 @@ export function KanbanBoard() {
 
   const columns = useMemo(() => {
     const grouped: Record<ColumnId, Task[]> = {
-      todo: [],
       'in-progress': [],
       completed: [],
     };
     tasks.forEach((task) => {
-      grouped[task.columnId].push(task);
+      if (grouped[task.columnId]) {
+        grouped[task.columnId].push(task);
+      }
     });
     return grouped;
   }, [tasks]);
@@ -192,12 +193,12 @@ export function KanbanBoard() {
 
   return (
     <div className="px-4 md:px-6 py-4">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         {(Object.keys(initialColumns) as ColumnId[]).map((columnId) => (
           <KanbanColumn
             key={columnId}
             column={initialColumns[columnId]}
-            tasks={columns[columnId]}
+            tasks={columns[columnId] || []}
             onDrop={handleDrop}
             onAddTask={handleAddTask}
             onUpdateTask={handleUpdateTask}

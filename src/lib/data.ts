@@ -3,7 +3,7 @@ import type { Task, Column, ColumnId } from '@/lib/types';
 export const initialTasks: Task[] = [
   { 
     id: 'task-1', 
-    columnId: 'todo', 
+    columnId: 'in-progress', 
     title: 'Setup project structure', 
     points: 10,
     subtasks: [
@@ -12,8 +12,8 @@ export const initialTasks: Task[] = [
         { id: 'subtask-1.3', title: 'Install ShadCN UI', completed: false, subtasks: [] },
     ]
   },
-  { id: 'task-2', columnId: 'todo', title: 'Design UI components', points: 20 },
-  { id: 'task-3', columnId: 'todo', title: 'Brainstorm new feature ideas', points: 10 },
+  { id: 'task-2', columnId: 'in-progress', title: 'Design UI components', points: 20 },
+  { id: 'task-3', columnId: 'in-progress', title: 'Brainstorm new feature ideas', points: 10 },
   { 
     id: 'task-4', 
     columnId: 'in-progress', 
@@ -30,10 +30,6 @@ export const initialTasks: Task[] = [
 ];
 
 export const initialColumns: Record<ColumnId, Column> = {
-  'todo': {
-    id: 'todo',
-    title: 'To Do',
-  },
   'in-progress': {
     id: 'in-progress',
     title: 'In Progress',

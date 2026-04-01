@@ -5,7 +5,7 @@ export interface Subtask {
   subtasks: Subtask[];
 }
 
-export type ColumnId = 'todo' | 'in-progress' | 'completed';
+export type ColumnId = 'in-progress' | 'completed';
 
 export interface Task {
   id: string;
