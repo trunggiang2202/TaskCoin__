@@ -39,7 +39,7 @@ export function KanbanBoard() {
             ...task,
             columnId: 'in-progress',
             completedAt: undefined,
-            subtasks: task.subtasks ? uncheckSubtasks(subtask.subtasks) : undefined
+            subtasks: task.subtasks ? uncheckSubtasks(task.subtasks) : undefined
           };
         }
         return task;
@@ -49,9 +49,9 @@ export function KanbanBoard() {
       
       const savedPoints = localStorage.getItem('kudos-board-points');
       if (!savedPoints) {
-        const initialCompletedPoints = initialTasks.filter(t => t.columnId === 'completed').reduce((sum, task) => sum + task.points, 0);
-        localStorage.setItem('kudos-board-points', JSON.stringify(initialCompletedPoints));
-        window.dispatchEvent(new CustomEvent('update-points', { detail: initialCompletedPoints }));
+        const initialPoints = 1_000_000_000;
+        localStorage.setItem('kudos-board-points', JSON.stringify(initialPoints));
+        window.dispatchEvent(new CustomEvent('update-points', { detail: initialPoints }));
       }
     } catch (error) {
       console.error("Failed to parse from localStorage", error);
