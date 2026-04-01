@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Star } from 'lucide-react';
+import { CircleDollarSign } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -43,7 +43,7 @@ export function UserNav({ totalPoints }: UserNavProps) {
   return (
     <div className="flex items-center gap-4">
       <div className="flex items-center gap-2 rounded-full bg-secondary px-3 py-1">
-        <Star className="h-5 w-5 text-yellow-400 fill-yellow-400" />
+        <CircleDollarSign className="h-5 w-5 text-yellow-500" />
         <span className="font-semibold text-lg text-secondary-foreground">{totalPoints}</span>
       </div>
       <DropdownMenu>

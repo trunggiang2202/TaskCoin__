@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { GripVertical, MoreHorizontal, Star, Edit, Trash2, ChevronUp, ChevronDown } from 'lucide-react';
-import { Card, CardContent, CardTitle, CardDescription } from '@/components/ui/card';
+import { GripVertical, MoreHorizontal, CircleDollarSign, Edit, Trash2, ChevronUp, ChevronDown } from 'lucide-react';
+import { Card, CardContent, CardTitle } from '@/components/ui/card';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import type { Task, Subtask } from '@/lib/types';
@@ -78,8 +78,8 @@ export function KanbanTask({ task, onUpdateTask, onDeleteTask }: KanbanTaskProps
             </div>
 
             <div className="flex items-center pt-2">
-              <Star className="h-4 w-4 mr-1 text-yellow-500" />
-              <span className="text-sm font-medium text-muted-foreground">{task.points} points</span>
+              <CircleDollarSign className="h-4 w-4 mr-1 text-yellow-500" />
+              <span className="text-sm font-medium text-muted-foreground">{task.points} coin</span>
             </div>
           </div>
           

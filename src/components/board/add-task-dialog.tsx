@@ -10,7 +10,6 @@ import {
   DialogHeader,
   DialogTitle,
   DialogFooter,
-  DialogDescription,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -64,9 +63,6 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle>{taskToEdit ? 'Edit Task' : 'Add Task'}</DialogTitle>
-          <DialogDescription>
-            {taskToEdit ? 'Make changes to your task.' : 'Fill out the details for your new task.'}
-          </DialogDescription>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 py-4">
@@ -88,7 +84,7 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
               name="points"
               render={({ field }) => (
                 <FormItem className="space-y-3">
-                  <FormLabel>Mức độ</FormLabel>
+                  <FormLabel>Mức thưởng</FormLabel>
                   <FormControl>
                     <RadioGroup
                       onValueChange={field.onChange}
@@ -100,7 +96,7 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
                           <RadioGroupItem value="5" id="points-easy" />
                         </FormControl>
                         <FormLabel htmlFor="points-easy" className="font-normal">
-                          Dễ
+                          5 coin
                         </FormLabel>
                       </FormItem>
                       <FormItem className="flex items-center space-x-2 space-y-0">
@@ -108,7 +104,7 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
                           <RadioGroupItem value="10" id="points-medium" />
                         </FormControl>
                         <FormLabel htmlFor="points-medium" className="font-normal">
-                          Trung bình
+                          10 coin
                         </FormLabel>
                       </FormItem>
                       <FormItem className="flex items-center space-x-2 space-y-0">
@@ -116,7 +112,7 @@ export function AddTaskDialog({ isOpen, onOpenChange, onSave, taskToEdit, column
                           <RadioGroupItem value="20" id="points-hard" />
                         </FormControl>
                         <FormLabel htmlFor="points-hard" className="font-normal">
-                          Khó
+                          20 coin
                         </FormLabel>
                       </FormItem>
                     </RadioGroup>
